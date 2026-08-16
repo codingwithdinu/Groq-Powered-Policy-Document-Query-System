@@ -235,6 +235,29 @@ enabled on the backend, so any origin can call it.
 
 ---
 
+## ☁️ Deployment (Render)
+
+The repo includes a `render.yaml` Blueprint so you can deploy both services in one
+click.
+
+1. Go to [render.com](https://render.com) → **New → Blueprint** → select this repo.
+2. Render creates two services: **backend** (FastAPI) and **frontend** (static).
+3. Set the `GROQ_API_KEY` environment variable when prompted.
+4. After the backend is live, copy its URL (e.g.
+   `https://policy-pilot-api.onrender.com`) and update `frontend/config.js`:
+
+   ```js
+   window.API_BASE = "https://policy-pilot-api.onrender.com/api";
+   ```
+
+5. Redeploy the frontend.
+
+> **Note:** the embedding model (~90 MB) downloads on the first request, so the
+> first answer can be slow. Uploaded documents and the FAISS index are stored on
+> Render's ephemeral disk and are reset on redeploy.
+
+---
+
 ## 📄 License & Credits
 
 This project is for educational purposes. Sample policy documents belong to their
