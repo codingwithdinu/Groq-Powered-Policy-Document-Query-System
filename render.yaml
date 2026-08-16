@@ -1,17 +1,19 @@
-# Render Blueprint — deploy both services in one click.
+# Render Blueprint — deploy both services.
 # Docs: https://render.com/docs/blueprint-spec
 #
-# After the backend is live, copy its URL and update
-# `frontend/config.js` -> window.API_BASE, then redeploy the frontend.
+# NOTE: render.yaml is just a config file (it is FREE). The cost depends on
+# the service plan, not on Docker vs native Python.
+#
+# After the backend is live, copy its URL and update `frontend/config.js`
+# -> window.API_BASE, then redeploy the frontend.
 
 services:
-  # ---------- Backend: FastAPI API ----------
+  # ---------- Backend: FastAPI API (Docker) ----------
   - type: web
     name: policy-pilot-api
-    env: python
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    runtime: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
     healthCheckPath: /api/health
     envVars:
       - key: GROQ_API_KEY
@@ -19,9 +21,10 @@ services:
       - key: GROQ_MODEL
         value: llama-3.3-70b-versatile
 
-  # ---------- Frontend: static site ----------
+  # ---------- Frontend: static site (free, no Docker needed) ----------
   - type: web
     name: policy-pilot-frontend
     env: static
     rootDir: frontend
     staticPublishPath: .
+

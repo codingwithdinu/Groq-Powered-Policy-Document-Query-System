@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.git
+.gitignore
+data/uploads/*
+!data/uploads/.gitkeep
+vector_store/
+*.zip
+Dockerfile
+.dockerignore
