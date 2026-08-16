@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PolicyPilot — AI Insurance Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+          <span class="brand-icon">🛡️</span> Policy<span>Pilot</span>
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html" class="active">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="hero-badge">✨ Powered by Groq · RAG · FAISS</span>
+        <h1>Understand your <span>insurance policy</span> in seconds</h1>
+        <p>
+          Upload your policy document and ask anything about coverage, waiting
+          periods, exclusions and claim eligibility — get instant, clause-backed
+          answers.
+        </p>
+        <div class="hero-actions">
+          <a href="#app" class="btn btn-primary">Start asking →</a>
+          <a href="services.html" class="btn btn-ghost">See how it works</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>PDF/DOCX</strong><span>Upload</span></div>
+          <div class="stat"><strong>Instant</strong><span>Answers</span></div>
+          <div class="stat"><strong>Clause</strong><span>Backed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== APP ===== -->
+    <main class="app" id="app">
+      <div class="app-grid">
+        <!-- Upload panel -->
+        <aside class="panel upload-panel">
+          <h2>📄 Upload Policy</h2>
+          <p class="panel-sub">Drop a PDF, DOCX or TXT file to index it.</p>
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden />
+            <div class="dropzone-icon">⬆️</div>
+            <p><strong>Click to browse</strong> or drag &amp; drop</p>
+            <span class="dropzone-hint">.pdf · .docx · .txt</span>
+          </div>
+          <div class="upload-status" id="uploadStatus"></div>
+          <button class="btn btn-primary btn-block" id="uploadBtn">Upload &amp; Index</button>
+        </aside>
+
+        <!-- Chat panel -->
+        <section class="panel chat-panel">
+          <div class="chat-header">
+            <div class="chat-avatar">🤖</div>
+            <div>
+              <h2>Policy Assistant</h2>
+              <span class="chat-status"><i></i> Ready to help</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="clearChat">Clear</button>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="message assistant">
+              <div class="bubble">
+                👋 Hi! I'm your insurance policy assistant. Upload a policy
+                document, then ask me questions like
+                <em>"Is knee surgery covered after 6 months?"</em>
+              </div>
+            </div>
+          </div>
+
+          <form class="chat-input" id="queryForm">
+            <input
+              type="text"
+              id="queryInput"
+              placeholder="Ask about your policy…"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary" id="sendBtn">Send ➤</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-icon">🛡️</span> Policy<span>Pilot</span>
+          <p>AI-powered clarity for your insurance policy.</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 PolicyPilot. Built with Groq + FastAPI + FAISS.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

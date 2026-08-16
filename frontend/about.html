@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — PolicyPilot</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+          <span class="brand-icon">🛡️</span> Policy<span>Pilot</span>
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html" class="active">About</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="card">
+        <h1>About PolicyPilot</h1>
+        <p>
+          PolicyPilot is a smart, AI-powered assistant that makes insurance
+          policies easy to understand. Instead of reading through dozens of pages
+          of legal jargon, you can simply upload your policy document and ask
+          questions in plain English.
+        </p>
+        <p>
+          Our system uses <strong>Retrieval-Augmented Generation (RAG)</strong>:
+          it converts your policy into searchable vector embeddings, retrieves the
+          most relevant clauses for each question, and uses a large language model
+          (via Groq) to produce a clear, clause-backed answer.
+        </p>
+        <p>
+          We aim to eliminate confusion around health insurance terms — waiting
+          periods, exclusions, pre-existing conditions, and claim eligibility — by
+          turning lengthy policies into simple insights.
+        </p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-icon">🛡️</span> Policy<span>Pilot</span>
+          <p>AI-powered clarity for your insurance policy.</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 PolicyPilot. Built with Groq + FastAPI + FAISS.</p>
+    </footer>
+
+    <script>
+      const t = document.getElementById("navToggle");
+      const l = document.getElementById("navLinks");
+      if (t) t.addEventListener("click", () => l.classList.toggle("open"));
+    </script>
+  </body>
+</html>

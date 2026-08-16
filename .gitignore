@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Data / artifacts
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+backend/vector_store/
+*.zip
+
+# OS / editor
+.vscode/
+.DS_Store
+Thumbs.db
