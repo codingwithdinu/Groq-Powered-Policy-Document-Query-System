@@ -1,0 +1,27 @@
+# Render Blueprint — deploy both services in one click.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# After the backend is live, copy its URL and update
+# `frontend/config.js` -> window.API_BASE, then redeploy the frontend.
+
+services:
+  # ---------- Backend: FastAPI API ----------
+  - type: web
+    name: policy-pilot-api
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+
+  # ---------- Frontend: static site ----------
+  - type: web
+    name: policy-pilot-frontend
+    env: static
+    rootDir: frontend
+    staticPublishPath: .
